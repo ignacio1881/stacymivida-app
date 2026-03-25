@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-family=5.0, user-scalable=yes">
+    <title>Para Mi Princesa | Stacy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --rosa-f: #ff69b4; --rosa-l: #ffb6c1; --txt: #5d4037; 
+            --bg-card: rgba(255, 255, 255, 0.92); --spot: #1DB954; --call: #ff4757; 
+        }
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            outline: none; 
+            -webkit-touch-callout: none; 
+            -webkit-user-select: none; 
+            user-select: none;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(180deg, #ffb6c1 0%, #ffd1dc 100%);
+            height: 100vh; display: flex; justify-content: center; align-items: center;
+            overflow: hidden; position: relative; color: var(--txt);
+            touch-action: pan-x pan-y;
+        }
+        #p-box { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .petalo { position: absolute; background: #fff; border-radius: 150% 0 150% 0; opacity: 0.7; animation: caer linear infinite; }
+        @keyframes caer { 0% { top: -10%; transform: rotate(0); } 100% { top: 110%; transform: rotate(360deg) translateX(50px); } }
+
+        .card {
+            background: var(--bg-card); padding: 30px; border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2); backdrop-filter: blur(15px);
+            width: 95%; max-width: 500px; z-index: 10; text-align: center;
+            display: none; flex-direction: column; max-height: 90vh; overflow-y: auto;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+        .active { display: flex; animation: aparecer 0.4s ease; }
+        @keyframes aparecer { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        
+        h1, h2 { font-family: 'Dancing Script', cursive; color: var(--rosa-f); margin-bottom: 15px; }
+        .btn {
+            background: white; border: 2px solid var(--rosa-l); padding: 12px; margin: 8px 0; 
+            border-radius: 20px; cursor: pointer; font-weight: 600; transition: 0.3s; 
+            width: 100%; color: var(--txt); font-family: 'Poppins', sans-serif; box-shadow: 0 4px 0 var(--rosa-l);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--rosa-l); }
+        .btn-f { background: var(--rosa-f); color: white; border: none; border-radius: 50px; box-shadow: 0 4px 0 #db4c93; }
+        .btn-spot { background: var(--spot); color: white; border: none; border-radius: 50px; }
+        .btn-call { background: var(--call); color: white; border: none; border-radius: 50px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        input { 
+            width: 100%; padding: 15px; border-radius: 25px; border: 2px solid #ddd; text-align: center; margin-bottom: 10px; 
+            -webkit-user-select: text; user-select: text;
+        }
+        .grid-juegos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+        .game-zone { width: 100%; height: 200px; background: #fff; border-radius: 20px; border: 2px dashed var(--rosa-l); position: relative; overflow: hidden; }
+        .razon-box { background: white; padding: 20px; border-radius: 20px; border: 2px solid var(--rosa-l); min-height: 100px; display: flex; align-items: center; justify-content: center; font-style: italic; margin-bottom: 20px; }
+        .vale-card { background: white; border: 2px dashed var(--rosa-f); padding: 15px; border-radius: 15px; margin: 10px 0; cursor: pointer; }
+        
+        .corazon-game { 
+            position: absolute; cursor: pointer; display: flex; align-items: center; justify-content: center; 
+            font-size: 0.7rem; color: white; font-weight: bold; width: 50px; height: 50px; z-index: 100;
+        }
+        .corazon-game::before { 
+            content: "❤️"; position: absolute; z-index: -1; font-size: 3rem; text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        #btn-si-final { position: relative; z-index: 200; width: 120px; }
+        #btn-no { position: absolute; transition: 0.1s; width: 80px; z-index: 150; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="p-box"></div>
+
+<div id="scr-login" class="card active">
+    <h1>Para mi princesa</h1>
+    <p style="font-size:0.8rem; color:#8a6d63; margin-bottom:15px;">Pista: es mi futura esposa madre de mis hijos</p>
+    <input type="password" id="pass" placeholder="Contraseña">
+    <button class="btn btn-f" onclick="checkPass()">Entrar</button>
+</div>
+
+<div id="scr-menu" class="card">
+    <h1>Hola Stacy ❤️</h1>
+    <button class="btn" onclick="show('scr-tiempo')">⏳ Nuestro Tiempo</button>
+    <button class="btn" onclick="show('scr-nosotros')">📖 Nuestra Historia</button>
+    <button class="btn" onclick="show('scr-juegos')">🎮 Salón de Juegos</button>
+    <button class="btn" onclick="show('scr-vales')">🎟️ Buzón de Vales</button>
+    <button class="btn" onclick="show('scr-razones')">📜 100 Razones</button>
+    <button class="btn" onclick="show('scr-dias')">✨ Para tus días</button>
+    <button class="btn" onclick="show('scr-musica')" style="border-color: var(--spot);">🎧 Música para Stacy</button>
+    <button class="btn" onclick="show('scr-contacto')" style="border-color: var(--call);">☎️ Por si me extrañas</button>
+</div>
+
+<div id="scr-tiempo" class="card">
+    <h2>Nuestro Tiempo Juntos</h2>
+    <div style="background: white; padding: 20px; border-radius: 20px; border: 2px solid var(--rosa-l); margin-bottom: 20px;">
+        <div id="time-display" style="font-weight:600; line-height:1.8; color:var(--rosa-f);">Calculando...</div>
+    </div>
+    <p style="font-size: 0.85rem; font-style: italic;">"Desde el 3 de enero a las 22:10, cada segundo a tu lado es un regalo."</p>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Volver al Menú</button>
+</div>
+
+<div id="scr-nosotros" class="card">
+    <h2>Nuestra Historia</h2>
+    <div id="h-btns"></div>
+    <div id="h-content" style="display:none; text-align:left;">
+        <p id="h-txt" style="line-height:1.7; font-size: 0.95rem; background: white; padding: 15px; border-radius: 15px; border-left: 5px solid var(--rosa-f); margin-bottom: 15px;"></p>
+        <button class="btn btn-f" onclick="backHist()">Ver otros momentos</button>
+    </div>
+    <button id="btn-hist-menu" class="btn" onclick="show('scr-menu')" style="margin-top:15px">Volver al Menú</button>
+</div>
+
+<div id="scr-dias" class="card">
+    <h2>Para tus días</h2>
+    <div id="dias-btns">
+        <button class="btn" onclick="msg('m')">☀️ Buenos Días</button>
+        <button class="btn" onclick="msg('t')">🌤️ Buenas Tardes</button>
+        <button class="btn" onclick="msg('n')">🌙 Buenas Noches</button>
+    </div>
+    <div id="msg-box" style="display:none; background:white; padding:20px; border-radius:20px; border-left: 5px solid var(--rosa-f);">
+        <p id="msg-txt" style="font-style:italic; line-height:1.5;"></p>
+        <button class="btn btn-f" onclick="closeMsg()" style="margin-top:15px">Te amo Ignacio ❤️</button>
+    </div>
+    <button class="btn" onclick="show('scr-menu')" style="margin-top:15px">Menú</button>
+</div>
+
+<div id="scr-razones" class="card">
+    <h2>100 Razones por las que te amo</h2>
+    <div class="razon-box"><p id="razon-text">Presiona abajo para descubrir una razón...</p></div>
+    <button class="btn btn-f" onclick="generarRazon()">✨ Nueva Razón</button>
+    <button class="btn" onclick="show('scr-menu')" style="margin-top:10px">Menú</button>
+</div>
+
+<div id="scr-musica" class="card">
+    <h2>Música para Stacy 🎵</h2>
+    <div id="m-menu" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;"></div>
+    <div id="m-box" style="display:none; background:white; padding:20px; border-radius:20px;">
+        <p id="m-txt" style="margin-bottom:15px; font-weight:600; color:var(--rosa-f);"></p>
+        <button class="btn btn-spot" id="m-link" onclick="window.open(this.dataset.url, '_blank')">🟢 Abrir en Spotify</button>
+        <button class="btn" onclick="closeMusic()" style="margin-top:10px; border:none;">Elegir otra</button>
+    </div>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Menú</button>
+</div>
+
+<div id="scr-juegos" class="card">
+    <h2>Nuestros Juegos</h2>
+    <div class="grid-juegos">
+        <button class="btn" onclick="show('scr-bunny')">🐰 Cuidar a Mini</button>
+        <button class="btn" onclick="startAmor()">❤️ Atrapa mi Amor</button>
+        <button class="btn" onclick="show('scr-game-click')">💋 Besos Rápidos</button>
+        <button class="btn" onclick="show('scr-game-flores')">🌸 Flores para Ti</button>
+        <button class="btn" onclick="show('scr-game-destino')">🔮 Nuestro Destino</button>
+        <button class="btn" onclick="startElogio()">💖 Lluvia Elogios</button>
+        <button class="btn" onclick="show('scr-si-p-si')" style="grid-column: span 2; border-color: var(--rosa-f);">❓ ¿me amas?</button>
+    </div>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Volver</button>
+</div>
+
+<div id="scr-si-p-si" class="card">
+    <h2>¿Me amas? ❤️</h2>
+    <div class="game-zone" id="zone-si" style="height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+        <div style="display: flex; gap: 20px; align-items: center; justify-content: center;">
+            <button id="btn-si-final" class="btn btn-f" onclick="alert('Yo igual te amo mucho mi corazón ❤️'); show('scr-juegos');">¡SÍ!</button>
+            <button id="btn-no" class="btn" onmouseover="escapar()" onclick="escapar()" style="position: relative;">NO</button>
+        </div>
+    </div>
+    <button class="btn" onclick="show('scr-juegos')" style="margin-top: 15px;">Salir</button>
+</div>
+
+<div id="scr-game-click" class="card"><h2>💋 Besos</h2><h3 id="kiss-count" style="font-size:3rem; color:var(--rosa-f);">0</h3><div class="game-zone" style="display:flex; align-items:center; justify-content:center; cursor:pointer;" onclick="addKiss()"><span style="font-size:5rem;">💋</span></div><button class="btn btn-f" onclick="show('scr-juegos')">Salir</button></div>
+<div id="scr-game-flores" class="card"><h2>🌸 Flores</h2><div id="garden" class="game-zone" onclick="plantFlower(event)"></div><button class="btn btn-f" onclick="show('scr-juegos')">Cerrar</button></div>
+<div id="scr-game-destino" class="card"><h2>🔮 Nuestro Destino</h2><div onclick="revelarDestino()" style="font-size:5rem; cursor:pointer;">🔮</div><p id="destino-txt" style="margin:20px; font-weight:600; color:var(--rosa-f);"></p><button class="btn btn-f" onclick="show('scr-juegos')">Volver</button></div>
+<div id="scr-game-elogio" class="card"><h2>💖 Elogios</h2><div id="elogio-area" class="game-zone"></div><button class="btn btn-f" onclick="show('scr-juegos')">Cerrar</button></div>
+<div id="scr-bunny" class="card">
+    <h2>Mini 🐰</h2>
+    <div id="bunny" style="font-size:5rem; margin-bottom: 20px;">🐰</div>
+    <div class="grid-juegos">
+        <button class="btn" onclick="bAction('😋')">😋 Alimentar</button>
+        <button class="btn" onclick="bAction('💩')">💩 Kgar</button>
+        <button class="btn" onclick="bAction('🧼')">🧼 Bañar</button>
+        <button class="btn" onclick="bAction('💖')">💖 Amar</button>
+    </div>
+    <button class="btn btn-f" onclick="show('scr-juegos')" style="margin-top:15px">Salir</button>
+</div>
+<div id="scr-amor" class="card">
+    <h2>Atrapa el Corazón ❤️</h2>
+    <p id="amor-count" style="font-weight: bold; color: var(--rosa-f);">Corazones: 0/5</p>
+    <div id="canvas-amor" class="game-zone"></div>
+    <button class="btn btn-f" onclick="stopAmor()">Salir</button>
+</div>
+
+<div id="scr-vales" class="card">
+    <h2>Buzón de Vales</h2>
+    <div class="vale-card" onclick="canjearVale('Vale por un beso de Ignacio')">🎟️ Vale por un beso de Ignacio</div>
+    <div class="vale-card" onclick="canjearVale('Vale por un abrazo infinito')">🎟️ Vale por un abrazo infinito</div>
+    <div class="vale-card" onclick="canjearVale('Vale para que ignacio apenas pueda vuele a verte')">🎟️ Vale para que ignacio apenas pueda vuele a verte</div>
+    <div class="vale-card" onclick="canjearVale('mandar a ignacio 1 vez')">🎟️ vale para mandar a ignacio 1 vez</div>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Volver</button>
+</div>
+
+<div id="scr-contacto" class="card">
+    <h2>Por si me extrañas ❤️</h2>
+    <p>WhatsApp: +56 9 9910 8912<br>Insta: @672149n</p>
+    <a href="tel:+56999108912" class="btn btn-call" style="margin-top:15px">📞 Llamar ahora</a>
+    <button class="btn btn-f" onclick="show('scr-menu')" style="margin-top:15px">Volver</button>
+</div>
+
+<script>
+    let lastIndices = { m: -1, t: -1, n: -1, r: -1 };
+
+    function show(id) { 
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active')); 
+        document.getElementById(id).classList.add('active'); 
+        if(id==='scr-nosotros') renderHist(); 
+        if(id==='scr-musica') renderMusica(); 
+    }
+    
+    function checkPass() { if(document.getElementById('pass').value.toLowerCase()==='stacy') show('scr-menu'); else alert("Contraseña incorrecta."); }
+
+    for(let i=0; i<30; i++){ 
+        let p=document.createElement('div'); p.className='petalo'; 
+        p.style.left=Math.random()*100+'vw'; p.style.width=p.style.height=Math.random()*15+10+'px'; 
+        p.style.animationDuration=Math.random()*3+5+'s'; document.getElementById('p-box').appendChild(p); 
+    }
+
+    const fechaInicio = new Date(2026, 0, 3, 22, 10, 0); 
+    function actualizarContador() {
+        const ahora = new Date();
+        const diff = ahora - fechaInicio;
+        const s = Math.floor(diff / 1000);
+        const m = Math.floor(s / 60);
+        const h = Math.floor(m / 60);
+        const d = Math.floor(h / 24);
+        document.getElementById('time-display').innerHTML = `<span style="font-size:1.8rem;">${d}</span> días<br><span>${h%24}</span> horas, <span>${m%60}</span> min<br>y <span style="font-size:1.5rem;">${s%60}</span> segundos`;
+    }
+    setInterval(actualizarContador, 1000);
+
+    const hData = {
+        0: ["El antes", "Bueno no pense nunca encontrar a alguien para amar, no lo buscaba, pero tampoco me gustaba mi vida, de no saber que hacer, no tener a quien querer, claramente no queria a alguien cualquiera, queria algo que me sacara de la vida falsamente perfecta, por que tener un monton de cosas no importa cuando no tienen un valor."],
+        1: ["El encuentro", "Llegaste, llegaste y yo pense que no serías relevante en mi vida, que seguiria en la misma vida que no apreciaba y solo vivía entre amistades y salidas sin más, pero pronto empezará a cambiar ese rumbo."],
+        2: ["El comienzo", "Y llego el día en donde enves de solo mirarse con caras que nada que ver entre charlas sin futuro llego una amistad repentina, en la cual poco a poco me di cuenta que no te queria solo para eso, que me importabas mucho más, que tus insultos en juego me llegaban mucho mas que las palabras de cualquier persona, y deje de lado ese orgullo que no me dejo aceptarlo."],
+        3: ["Los problemas", "Pero nada es perfecto, antes de poder conversar lo que sentía por tí se me adelantaron 2 personas, que si bien me gustabas no podía hacer sentir mal a gente, siempre preferí ver sonrisas, aunque no sean mías, pero no lo veamos tanto como un error, sino como una pausa :)"],
+        4: ["Las soluciones", "Acepte por primera vez que voy primero antes que los demas y despues de tanto pensar decidi decirte cuanto me gustabas, que si bien te lo negaba 1000 veces esas 1000 veces pense en lo que queria y no era posible, pero despues de todo me diste esa oportunidad, te amo."],
+        5: ["Los pensamientos", "Sabías como fui y era antes de decirte que me gustabas lo cual te hizo dudar si era realmente así o solo era un juego, haciendote cambiar de a ratos, haciendome pensar que no estabas 100% segura de querer estar conmigo."],
+        6: ["Las acciones", "Decidi pasarte mi instagram, que aunque quizas lo hayas visto como un grave error y me hayas querido dejar por eso, a lo largo del tiempo esas semanas en donde fuiste mi unico contacto fue lo mejor del mundo, mucho mas que 100000 mujeres, mas bien que todo el mundo."],
+        7: ["El perdón", "Decidiste quedarte por más que se hablara de mi, que no te queria en verdad, que todo era un chiste, que solo eras un rato, y eso jamas lo voy a olvidar."],
+        8: ["Las enseñanzas", "Me enseñaste a querer mejorar cada día, ser mejor persona, entenderte cuando sea, no solo cuando me necesites, a adorarte y verte como nunca vere a nadie, como mi hermosa novia que amo con todo mi corazon."],
+        9: ["Nosotros", "Bueno no siempre estamos bien, pero tampoco estamos mal, te entiendo, me entiendes, nos estresamos pero siempre que uno necesite del otro está y eso no siempre es así en todos lados, me siento afortunado de tenerte, afortunado que seas mía, afortunado de simplemente conocerte."],
+        10: ["El futuro", "Quizas es muy pronto para pensar en el, quizas no, pero lo que si se, es que solo quiero que tú seas mi futuro, para siempre y por siempre, mi niña hermosa, te amo mucho."]
+    };
+
+    function renderHist() {
+        const c = document.getElementById('h-btns'); c.innerHTML = '';
+        Object.keys(hData).forEach(k => {
+            let b = document.createElement('button'); b.className = 'btn'; b.innerText = hData[k][0];
+            b.onclick = () => { document.getElementById('h-txt').innerText = hData[k][1]; document.getElementById('h-content').style.display = 'block'; c.style.display = 'none'; document.getElementById('btn-hist-menu').style.display = 'none'; };
+            c.appendChild(b);
+        });
+    }
+    function backHist() { document.getElementById('h-content').style.display = 'none'; document.getElementById('h-btns').style.display = 'block'; document.getElementById('btn-hist-menu').style.display = 'block'; }
+
+    const msgsArr = {
+        m: ["Buenos días mi niña hermosa, despierta con una sonrisa porque eres lo mejor de mi vida.", "Espero que tu mañana sea tan brillante como tu mirada.", "Cada mañana agradezco haberte encontrado, te amo princesa.", "Buenos días amor, hoy será un día increíble para ti.", "Despierta Stacy, el mundo es más bonito cuando abres los ojos.", "Un beso virtual para que empieces el día con energía.", "Te amo más que ayer pero menos que mañana, ¡buen día!", "Eres mi primer pensamiento al despertar.", "Que nada te quite la sonrisa hoy, hermosa.", "Buenos días a la mujer más perfecta del universo.", "Quisiera despertar a tu lado hoy y siempre.", "Hoy te amo un poquito más que anoche.", "Mi sol, que tengas una mañana llena de cosas lindas.", "Tu sonrisa es mi motor diario, que tengas buen día.", "Buenos días reina mía.", "Arriba princesa, te extraño mucho.", "Te mando todo mi amor en este mensaje de mañana.", "Acuérdate de que eres capaz de todo hoy.", "Buen día mi futura esposa.", "Despierta con la certeza de que alguien te ama con locura.", "Mi vida es mejor desde que me saludas por la mañana.", "Ojalá pudiera llevarte el desayuno a la cama.", "Buenos días a la dueña de mi corazón.", "Que Dios te cuide mucho en este nuevo día.", "No puedo esperar para verte pronto.", "Buenos días Stacy, te adoro.", "Cada segundo piensa en ti.", "Eres mi motivación para levantarme.", "Buen día mi niña preciosa.", "Te amo hoy, mañana y siempre."],
+        t: ["Paso por aquí para recordarte que te amo demasiado.", "Espero que tu tarde esté siendo tranquila, mi vida.", "Te extraño un poquito más a esta hora.", "Eres lo más lindo de mi día.", "No dejo de pensar en tu carita.", "Ánimo con lo que queda del día, tú puedes.", "Me haces mucha falta, Stacy.", "Te mando un abrazo gigante hasta allá.", "Eres el amor de mi vida, nunca lo olvides.", "Contando las horas para volver a hablar contigo.", "Mi tarde es mejor si recibo un mensaje tuyo.", "Eres mi persona favorita.", "Gracias por existir y por quererme.", "Te amo de aquí al infinito.", "No hay nadie como tú.", "Mi mundo gira gracias a ti.", "Eres perfecta en todos los sentidos.", "Me encanta nuestra historia.", "Eres mi hogar.", "Te quiero con toda mi alma.", "Eres mi sueño hecho realidad.", "Gracias por hacerme tan feliz.", "Eres mi prioridad número uno.", "Te amo más que a nada.", "Tu felicidad es la mía.", "Eres mi complemento perfecto.", "Eres la luz de mis ojos.", "Siempre estaré para ti.", "Eres mi todo.", "Te amo, princesa."],
+        n: ["Buenas noches mi amor, descansa y sueña con nosotros.", "Que las estrellas cuiden tus sueños hoy.", "Quisiera ser tu almohada para estar cerca de ti.", "Hasta mañana princesa, te amo.", "Descansa bien, mañana nos espera un gran día.", "Eres mi último pensamiento antes de dormir.", "Que duermas como la reina que eres.", "Te amo hasta la luna.", "Buenas noches a la mujer de mis sueños.", "Me iré a dormir pensando en tus besos.", "Descansa mi niña hermosa.", "Mañana te amaré aún más.", "Duerme tranquila, mi corazón es tuyo.", "Gracias por este día a tu lado.", "Eres mi bendición más grande.", "Buenas noches mi futura esposa.", "Te extraño cada noche.", "Sueña conmigo, que yo soñaré contigo.", "Descansa mi vida.", "Te amo infinitamente.", "Buenas noches Stacy.", "Eres mi refugio.", "Siempre juntos, buenas noches.", "No puedo esperar a que durmamos abrazados.", "Eres mi paz.", "Te adoro, descansa.", "Buenas noches corazón.", "Que descanses mi preciosa.", "Hasta mañana, mi todo.", "Te amo con locura."]
+    };
+
+    function msg(tipo) {
+        let idx;
+        do { idx = Math.floor(Math.random() * 30); } while (idx === lastIndices[tipo]);
+        lastIndices[tipo] = idx;
+        document.getElementById('msg-txt').innerText = msgsArr[tipo][idx];
+        document.getElementById('dias-btns').style.display='none';
+        document.getElementById('msg-box').style.display='block';
+    }
+    function closeMsg() { document.getElementById('msg-box').style.display='none'; document.getElementById('dias-btns').style.display='block'; }
+
+    const rzn = ["Por cómo me haces sentir cada día.", "Por tu sonrisa que ilumina mi mundo.", "Por tu paciencia conmigo.", "Por cómo me cuidas.", "Por ser mi mejor amiga.", "Por tus besos que me reinician.", "Por cómo me miras.", "Por tu forma de hablar.", "Por tu inteligencia.", "Por tu gran corazón.", "Por cómo me apoyas en todo.", "Por creer en mí cuando ni yo lo hago.", "Por tu sentido del humor.", "Por tus abrazos infinitos.", "Por cómo hueles.", "Por ser tan auténtica.", "Por tus insultos en juego que me encantan.", "Por haberme dado una oportunidad.", "Por elegirme cada día.", "Por tu fortaleza.", "Por cómo me haces reír.", "Por los planes que tenemos a futuro.", "Por cómo te llevas conmigo.", "Por tu voz.", "Por tus manos.", "Por cómo te preocupas por mí.", "Por ser mi refugio.", "Por hacerme querer ser mejor persona.", "Por aceptar mi pasado.", "Por ser mi presente.", "Por tus ojos hermosos.", "Por tu forma de vestir.", "Por cómo te queda el pelo.", "Por tu determinación.", "Por tu humildad.", "Por los detalles que tienes conmigo.", "Por nuestras charlas infinitas.", "Por los silencios cómodos.", "Por cómo me extrañas.", "Por cómo me buscas.", "Por ser mi futura esposa.", "Por querer formar una familia conmigo.", "Por cómo debieras lo nuestro.", "Por tu lealtad.", "Por tu sinceridad.", "Por hacerme sentir seguro.", "Por ser mi motivación.", "Por cómo me escuchas.", "Por tus consejos.", "Por tu ternura.", "Por tu lado divertido.", "Por tu lado serio que también amo.", "Por cómo te sonrojas.", "Por tu valentía.", "Por tu generosidad.", "Por cómo iluminas cualquier lugar al que llegas.", "Por ser mi paz en medio del caos.", "Por cómo me haces sentir especial.", "Por no rendirte con nosotros.", "Por tu dulzura.", "Por los recuerdos que estamos creando.", "Por las fotos que tenemos juntos.", "Por cómo me tomas de la mano.", "Por tu apoyo incondicional.", "Por ser mi complemento.", "Por cómo me haces ver la vida.", "Por enseñarme lo que es el amor real.", "Por tu sencilla.", "Por tu elegancia.", "Por tu carisma.", "Por cómo me haces sentir en casa.", "Por tus mensajes inesperados.", "Por tu forma de caminar.", "Por tu aroma.", "Por tu madurez.", "Por cómo enfrentas los problemas.", "Por tu alegría.", "Por tus ganas de superarte.", "Por cómo me inspiras.", "Por ser mi confidé.", "Por conocer mis secretos y seguir aquí.", "Por tu forma de amar.", "Por ser mi sol.", "Por tus mimos.", "Por cómo me muerdes.", "Por tus berrinches lindos.", "Por cómo me perdonas.", "Por tu honestidad.", "Por tu transparencia.", "Por tu alma bella.", "Por ser tú, sin filtros.", "Por cómo encajamos perfectamente.", "Por la química que tenemos.", "Por cómo me haces vibrar.", "Por tu pasión.", "Por tu entrega.", "Por ser mi destino.", "Por cada segundo a tu lado.", "Por ser el amor de mi vida.", "Porque simplemente eres Stacy."];
+
+    function generarRazon() {
+        let idx;
+        do { idx = Math.floor(Math.random() * 100); } while (idx === lastIndices.r);
+        lastIndices.r = idx;
+        document.getElementById('razon-text').innerText = rzn[idx];
+    }
+
+    /* CANCIONES CON ENLACES DIRECTOS PROPORCIONADOS POR EL USUARIO */
+    const canciones = [
+        {t: "I wanna be yours", m: "Solo quiero ser tuyo en cada sentido de la palabra.", u: "https://open.spotify.com/intl-es/track/5XeFesFbtLpXzIVDNQP22n?si=e3672d9c39c84c01"},
+        {t: "mi cielo", m: "Tú eres todo mi firmamento y la luz que guía mis días.", u: "https://open.spotify.com/intl-es/track/30GGxtieIb9fh59iy9jVEV?si=5484e4d5e6b6479e"},
+        {t: "nomas tu", m: "No necesito a nadie más en este mundo, solo a ti.", u: "https://open.spotify.com/intl-es/track/2QOWWawJs7RLfttH4BXPXa?si=63ba6927026d45fa"},
+        {t: "Something about you", m: "Hay algo en ti que me hace sentir que el mundo es perfecto.", u: "https://open.spotify.com/intl-es/track/3oNQ6NkihVzQkV5qhk2Pbe?si=af7e4ace87484752"},
+        {t: "Those Eyes", m: "Me perdería en tus ojos por el resto de mi vida.", u: "https://open.spotify.com/intl-es/track/50x1Ic8CaXkYNvjmxe3WXy?si=ae190370103c43ff"},
+        {t: "mi fortuna", m: "Eres mi mayor tesoro en este mundo.", u: "https://open.spotify.com/intl-es/track/46n01SZFUmqFK9AVmuLVGC?si=8fa16eea44b24cb6"},
+        {t: "palabras sobran", m: "No hay palabras para describir cuánto te amo.", u: "https://open.spotify.com/intl-es/track/4wu7jIeJCUhQJaXsXVit0e?si=335fa5849ee14030"},
+        {t: "asi te pedi", m: "Eres exactamente como te soñé.", u: "https://open.spotify.com/intl-es/track/7u6mbnlARiA51m5aMkIbzX?si=44fcf645aad34a6b"}
+    ];
+
+    function renderMusica() {
+        const m = document.getElementById('m-menu'); m.innerHTML = '';
+        canciones.forEach(c => {
+            let b = document.createElement('button'); b.className = 'btn'; b.innerText = c.t;
+            b.onclick = () => { document.getElementById('m-txt').innerText = c.m; document.getElementById('m-link').dataset.url = c.u; m.style.display = 'none'; document.getElementById('m-box').style.display = 'block'; };
+            m.appendChild(b);
+        });
+    }
+    function closeMusic(){ document.getElementById('m-box').style.display='none'; document.getElementById('m-menu').style.display='grid'; }
+
+    function revelarDestino() { 
+        const d = ["Boda Real 💍", "Viaje a la Playa 🏖️", "Nuestra propia Casita 🏠", "Mini Stacys e Ignacios 👶", "Envejecer Juntos 👵👴", "París contigo 🗼", "Cena Romántica 🕯️", "Vivir en el campo 🚜", "Nuestro propio negocio 🏢", "Viajar por el mundo 🌍", "Dormir abrazados cada noche 🛌", "Ver crecer nuestra familia 👨‍👩‍👧‍👦"];
+        document.getElementById('destino-txt').innerText = d[Math.floor(Math.random()*d.length)]; 
+    }
+    let kCount = 0;
+    function addKiss() { kCount++; document.getElementById('kiss-count').innerText = kCount; if(kCount >= 10) { alert("¡Muchos besos enviados!"); kCount=0; show('scr-juegos'); } }
+    function plantFlower(e) { const f = document.createElement('div'); f.innerText = '🌸'; f.style.position = 'absolute'; f.style.left = (e.offsetX-10)+'px'; f.style.top = (e.offsetY-10)+'px'; document.getElementById('garden').appendChild(f); }
+    function bAction(e){ const b = document.getElementById('bunny'); b.innerText = e; setTimeout(() => b.innerText = '🐰', 1500); }
+
+    function startElogio(){ 
+        show('scr-game-elogio'); const a=document.getElementById('elogio-area'); a.innerHTML='';
+        const l = ["Bella","Mía","Diosa","Perfecta","Mi Sol","Única","Reina","Preciosa","Amor","Hermosa","Mi vida","Cielo","Princesa","Dulzura","Maravillosa","Radiante","Angelical","Inigualable","Mi tesoro","Lucero","Bonita","Encantadora","Sublime","Especial","Mi todo"];
+        const loop = setInterval(()=>{
+            if(!document.getElementById('scr-game-elogio').classList.contains('active')) clearInterval(loop);
+            const el=document.createElement('div'); el.innerText=l[Math.floor(Math.random()*l.length)];
+            el.style.cssText=`position:absolute; left:${Math.random()*70}%; top:-20px; color:var(--rosa-f); font-weight:bold; font-size:1.2rem; white-space:nowrap;`;
+            a.appendChild(el);
+            let t=-20; const f=setInterval(()=>{ t+=2; el.style.top=t+'px'; if(t>200){clearInterval(f); el.remove();} },30);
+        },500);
+    }
+
+    let amInt;
+    let corazonesAtrapados = 0;
+    function startAmor(){
+        corazonesAtrapados = 0;
+        document.getElementById('amor-count').innerText = "Corazones: 0/5";
+        show('scr-amor'); const c=document.getElementById('canvas-amor'); c.innerHTML='';
+        const iniciales = ["I+S", "U+S", "L+S", "X+S", "A+S"];
+        amInt=setInterval(()=>{
+            const h=document.createElement('div'); h.className = 'corazon-game';
+            const txt = iniciales[Math.floor(Math.random()*iniciales.length)];
+            h.innerText = txt; h.style.left = Math.random()*80 + '%'; h.style.top = '0px';
+            c.appendChild(h);
+            let t=0; const f=setInterval(()=>{ t+=2.5; h.style.top=t+'px'; if(t>200){clearInterval(f); if(h.parentNode) h.remove();} },30);
+            h.onclick=()=>{ 
+                if(txt === "I+S") {
+                    h.remove(); corazonesAtrapados++;
+                    document.getElementById('amor-count').innerText = `Corazones: ${corazonesAtrapados}/5`;
+                    if(corazonesAtrapados >= 5){ alert("¡Has atrapado todo nuestro amor! ❤️ (I + S)"); stopAmor(); }
+                } else { alert("¡Ya sabía que no me amabas! 😡"); stopAmor(); }
+            };
+        },1200);
+    }
+    function stopAmor(){ clearInterval(amInt); show('scr-juegos'); }
+
+    function escapar() {
+        const btnNo = document.getElementById('btn-no'); const btnSi = document.getElementById('btn-si-final'); const zone = document.getElementById('zone-si');
+        const rectSi = btnSi.getBoundingClientRect(); const rectZone = zone.getBoundingClientRect();
+        let newX, newY, safe;
+        do {
+            newX = Math.random() * (zone.clientWidth - btnNo.clientWidth);
+            newY = Math.random() * (zone.clientHeight - btnNo.clientHeight);
+            const testRect = { left: rectZone.left + newX, top: rectZone.top + newY, right: rectZone.left + newX + btnNo.clientWidth, bottom: rectZone.top + newY + btnNo.clientHeight };
+            safe = !(testRect.right > (rectSi.left - 10) && testRect.left < (rectSi.right + 10) && testRect.bottom > (rectSi.top - 10) && testRect.top < (rectSi.bottom + 10));
+        } while (!safe);
+        btnNo.style.position = "absolute"; btnNo.style.left = newX + "px"; btnNo.style.top = newY + "px";
+    }
+
+    function canjearVale(nombreVale) { alert(`hecho, escogiste ${nombreVale}, mandale captura para reclamar tu vale`); }
+</script>
+</body>
+</html>
